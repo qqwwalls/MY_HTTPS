@@ -1,0 +1,178 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Net;
+using System.Text.Json;
+using System.Web;
+
+namespace MyNewHttpServer;
+
+class User
+{
+    public string Login { get; set; } = null!;
+    public string Pwd { get; set; } = null!;
+    public override string ToString()
+    {
+        return $"Login: {Login} Password {Pwd}";
+    }
+}
+
+internal class Server
+{
+    readonly string _HOST = "http://127.0.0.1:8080/";
+    HttpListenerRequest? req;
+    public async Task RunServer()
+    {
+        HttpListener server = new HttpListener();
+        server.Prefixes.Add(_HOST);
+        server.Start();
+        Console.WriteLine($"Server has been started {_HOST}");
+        while (true)
+        {
+            try
+            {
+                HttpListenerContext ctx = await server.GetContextAsync();
+                req = ctx.Request;
+                HttpListenerResponse res = ctx.Response;
+                if (req.HttpMethod == "GET")
+                {
+                    Console.WriteLine($"Request: {req.Url} {req.HttpMethod} {req.Url?.AbsolutePath}");
+                    string? param = req.Url?.AbsolutePath;
+                    Console.WriteLine(param);
+                    if (param == null)
+                    {
+                        param = "/";
+                    }
+                    if (await TryServeStaticFile(param, res))
+                    {
+                        res.Close();
+                        continue;
+                    }
+                    if (param == "/")
+                    {
+                        // base url
+                        //query params
+                        var queryString = req.QueryString;
+                        if (queryString != null && queryString.Count!=0)
+                        {
+                            Console.WriteLine($"QUERY PARAMS : {queryString["login"]} {queryString["pwd"]}");
+                        }
+                    }
+                    string page = GetPageName(param);
+
+                    //
+                    string pathTocontent = Path.Combine(AppContext.BaseDirectory, "wwwroot", "pages", page);
+                    string html = await File.ReadAllTextAsync(pathTocontent, req.ContentEncoding);
+                    html = await InsertContent(html);
+                    byte[] bytes = Encoding.UTF8.GetBytes(html);
+                    res.ContentLength64 = bytes.Length;
+                    res.ContentType = "text/html; charset=utf-8";
+                    res.StatusCode = 200;
+                    using (Stream stream = res.OutputStream)
+                    {
+                        stream.Write(bytes, 0, bytes.Length);
+                    }
+                }
+                else if (req.HttpMethod == "POST")
+                {//зчитування тіла запиту
+                    string body = "";
+                    using (var reader = new StreamReader(req.InputStream, req.ContentEncoding))
+                    {
+                        body = await reader.ReadToEndAsync();
+                        try
+                        {
+                            #region JSON
+                            //var user = JsonSerializer.Deserialize<User>(body);
+                            //byte[] bytes = Encoding.UTF8.GetBytes(body);
+                            //res.ContentLength64 = bytes.Length;
+                            //res.ContentType = "application/json; charset=utf-8";
+                            //res.StatusCode = 200;
+                            //using (Stream stream = res.OutputStream)
+                            //{
+                            //    stream.Write(bytes, 0, bytes.Length);
+                            //}
+                            #endregion
+                            var formData = HttpUtility.ParseQueryString(body);
+                            Console.WriteLine($"Login: {formData["login"]} Password {formData["pwd"]}");
+                            //res.Redirect(_HOST);
+                        }
+                        catch (Exception ex)
+                        {
+
+                            Console.WriteLine(ex.Message);
+                        }
+                    }
+                    
+                } 
+                res.Close();
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+    }
+
+
+    private async Task<string> InsertContent(string content)
+    {
+        string basePath = Path.Combine(AppContext.BaseDirectory, "wwwroot", "pages");
+        string pathToLayout = Path.Combine(basePath,"layout.html");
+        string layout = await File.ReadAllTextAsync(pathToLayout,Encoding.UTF8);
+        return layout.Replace("{{content}}", content);
+
+    }
+    private async Task<bool> TryServeStaticFile(string param, HttpListenerResponse res)
+    {
+        string relativePath = Uri.UnescapeDataString(param.TrimStart('/')).Replace('/', Path.DirectorySeparatorChar);
+        if (string.IsNullOrWhiteSpace(relativePath))
+        {
+            return false;
+        }
+
+        string wwwroot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "wwwroot"));
+        string fullPath = Path.GetFullPath(Path.Combine(wwwroot, relativePath));
+        string stylesRoot = Path.GetFullPath(Path.Combine(wwwroot, "styles"));
+        string imagesRoot = Path.GetFullPath(Path.Combine(wwwroot, "images"));
+        bool isAllowedStaticPath =
+            fullPath.StartsWith(stylesRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) ||
+            fullPath.StartsWith(imagesRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+
+        if (!isAllowedStaticPath || !File.Exists(fullPath))
+        {
+            return false;
+        }
+
+        byte[] bytes = await File.ReadAllBytesAsync(fullPath);
+        res.ContentLength64 = bytes.Length;
+        res.ContentType = GetContentType(Path.GetExtension(fullPath));
+        res.StatusCode = 200;
+        await res.OutputStream.WriteAsync(bytes, 0, bytes.Length);
+        return true;
+    }
+
+    private string GetContentType(string extension)
+    {
+        return extension.ToLowerInvariant() switch
+        {
+            ".css" => "text/css; charset=utf-8",
+            ".svg" => "image/svg+xml",
+            ".png" => "image/png",
+            ".jpg" or ".jpeg" => "image/jpeg",
+            ".gif" => "image/gif",
+            _ => "application/octet-stream"
+        };
+    }
+
+    private string GetPageName(string param) // /contacts
+    {
+        string result = param switch
+        {
+            "/contacts" => "contacts.html",
+            "/about" => "about.html",
+            "/" => "home.html",
+            _=>"notfound.html"
+        };
+        return result;
+    }
+}

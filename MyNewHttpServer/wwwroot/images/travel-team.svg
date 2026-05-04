@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+  <title id="title">Команда мандрівників</title>
+  <desc id="desc">Люди планують маршрут біля великої карти.</desc>
+  <rect width="900" height="420" fill="#ecfeff"/>
+  <rect x="108" y="70" width="684" height="248" rx="16" fill="#ffffff" stroke="#0891b2" stroke-width="6"/>
+  <path d="M150 120c82 26 122 5 188 10 70 6 92 48 160 44 68-5 86-56 160-42 38 7 66 26 92 52" fill="none" stroke="#14b8a6" stroke-width="14" stroke-linecap="round"/>
+  <path d="M190 238c42-50 82-68 132-54 64 18 98 90 166 70 76-22 122-118 212-70" fill="none" stroke="#f97316" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="302" cy="174" r="16" fill="#ef4444"/>
+  <circle cx="536" cy="250" r="16" fill="#ef4444"/>
+  <circle cx="690" cy="178" r="16" fill="#ef4444"/>
+  <g>
+    <circle cx="270" cy="336" r="32" fill="#f59e0b"/>
+    <path d="M206 420c10-50 36-72 64-72s54 22 64 72Z" fill="#0f766e"/>
+    <circle cx="450" cy="336" r="32" fill="#fb7185"/>
+    <path d="M386 420c10-50 36-72 64-72s54 22 64 72Z" fill="#2563eb"/>
+    <circle cx="630" cy="336" r="32" fill="#a78bfa"/>
+    <path d="M566 420c10-50 36-72 64-72s54 22 64 72Z" fill="#16a34a"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+  <title id="title">Пам'ятки Франції</title>
+  <desc id="desc">Париж із вежею, деревами і вечірнім небом.</desc>
+  <rect width="900" height="420" fill="#fee2e2"/>
+  <circle cx="130" cy="84" r="44" fill="#fb7185"/>
+  <path d="M0 252c140-32 263-34 371-6 116 30 231 28 356-8 58-17 116-21 173-11v193H0Z" fill="#fbcfe8"/>
+  <path d="M436 78h28l26 88h-80Z" fill="#334155"/>
+  <path d="M410 166h80l-42 176h-96Z" fill="#475569"/>
+  <path d="M490 166 548 342h-96Z" fill="#475569"/>
+  <path d="M384 226h128" stroke="#1f2937" stroke-width="12" stroke-linecap="round"/>
+  <path d="M372 276h152" stroke="#1f2937" stroke-width="12" stroke-linecap="round"/>
+  <path d="M324 342h252" stroke="#1f2937" stroke-width="16" stroke-linecap="round"/>
+  <path d="M414 166 352 342" stroke="#1f2937" stroke-width="8"/>
+  <path d="M486 166 548 342" stroke="#1f2937" stroke-width="8"/>
+  <path d="M438 78 352 342" stroke="#64748b" stroke-width="4"/>
+  <path d="M462 78 548 342" stroke="#64748b" stroke-width="4"/>
+  <path d="M0 342c92-22 178-20 259 4 90 27 182 28 275 2 121-34 243-31 366 7v65H0Z" fill="#166534"/>
+  <g>
+    <circle cx="156" cy="300" r="36" fill="#22c55e"/>
+    <rect x="148" y="302" width="16" height="54" fill="#854d0e"/>
+    <circle cx="730" cy="292" r="40" fill="#16a34a"/>
+    <rect x="722" y="298" width="16" height="58" fill="#854d0e"/>
+    <circle cx="792" cy="314" r="28" fill="#22c55e"/>
+    <rect x="786" y="318" width="12" height="38" fill="#854d0e"/>
+  </g>
+</svg>

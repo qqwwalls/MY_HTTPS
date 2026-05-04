@@ -1,0 +1,14 @@
+GET http://localhost:8080/about
+
+###
+
+POST  http://localhost:8080
+ContentType: "application/json"
+
+{
+  "Login":"Bob",
+  "Pwd":"qwerty"
+}
+
+###
+DELETE http://localhost:8080

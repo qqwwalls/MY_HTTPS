@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+  <title id="title">Загублений маршрут</title>
+  <desc id="desc">Карта з пунктирним маршрутом і знаком питання.</desc>
+  <rect width="900" height="420" fill="#fefce8"/>
+  <path d="M120 78 330 42l240 54 210-42v288l-210 42-240-54-210 36Z" fill="#ffffff" stroke="#eab308" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M330 42v288" stroke="#fde68a" stroke-width="8"/>
+  <path d="M570 96v288" stroke="#fde68a" stroke-width="8"/>
+  <path d="M182 292c70-92 150-120 238-82 94 40 174 8 240-96" fill="none" stroke="#0f766e" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 34"/>
+  <circle cx="188" cy="292" r="22" fill="#22c55e"/>
+  <path d="M646 92c64 0 104 34 104 82 0 38-20 62-62 84-24 13-34 25-34 50" fill="none" stroke="#ef4444" stroke-width="28" stroke-linecap="round"/>
+  <circle cx="654" cy="358" r="18" fill="#ef4444"/>
+  <path d="M112 374h676" stroke="#facc15" stroke-width="14" stroke-linecap="round" opacity=".65"/>
+</svg>

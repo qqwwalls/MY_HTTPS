@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+  <title id="title">Зимові Карпати</title>
+  <desc id="desc">Снігові гори, ялини і тепла хатина в Карпатах.</desc>
+  <rect width="900" height="420" fill="#dbeafe"/>
+  <circle cx="742" cy="92" r="46" fill="#fde68a"/>
+  <path d="M0 292 178 98l126 144 96-104 156 170 106-126 238 110v128H0Z" fill="#94a3b8"/>
+  <path d="M178 98 97 186l67-20 25 62 58-66Z" fill="#f8fafc"/>
+  <path d="M400 138 330 214l56-14 26 58 70-60Z" fill="#f8fafc"/>
+  <path d="M662 182 593 264l52-20 28 48 78-60Z" fill="#f8fafc"/>
+  <path d="M0 310c96-22 172-23 270-3 126 27 245 25 358-6 88-24 178-18 272 16v103H0Z" fill="#eff6ff"/>
+  <g>
+    <path d="M120 206 76 296h88Z" fill="#166534"/>
+    <path d="M120 164 84 244h72Z" fill="#15803d"/>
+    <rect x="114" y="292" width="12" height="38" fill="#7c2d12"/>
+    <path d="M238 224 194 318h88Z" fill="#166534"/>
+    <path d="M238 182 202 264h72Z" fill="#15803d"/>
+    <rect x="232" y="314" width="12" height="38" fill="#7c2d12"/>
+    <path d="M766 220 720 316h92Z" fill="#166534"/>
+    <path d="M766 176 728 262h76Z" fill="#15803d"/>
+    <rect x="760" y="312" width="12" height="38" fill="#7c2d12"/>
+  </g>
+  <rect x="430" y="270" width="150" height="84" fill="#b45309"/>
+  <path d="M410 270h190l-96-66Z" fill="#92400e"/>
+  <rect x="488" y="306" width="34" height="48" fill="#78350f"/>
+  <rect x="448" y="292" width="28" height="24" rx="3" fill="#fde68a"/>
+  <rect x="538" y="292" width="28" height="24" rx="3" fill="#fde68a"/>
+  <path d="M422 270h166" stroke="#f8fafc" stroke-width="12" stroke-linecap="round"/>
+</svg>
